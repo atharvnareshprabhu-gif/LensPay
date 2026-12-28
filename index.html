@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="Compare financial promises with actual payment outcomes privately.">
+
+    <title>PayLens — Financial Promise Verification</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <a class="brand" href="./">
+            <span class="logo">P</span>
+            PayLens
+        </a>
+
+        
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <span class="eyebrow">
+                FINANCIAL ACCOUNTABILITY
+            </span>
+
+            <h1>
+                Did you get what you<br>
+                were promised?
+            </h1>
+
+            <p>
+                Compare financial commitments with actual
+                outcomes. Find discrepancies and prepare
+                a clear recovery request.
+            </p>
+
+        </section>
+
+        <div class="layout">
+
+            <!-- Verification Form -->
+            <form id="check" class="panel">
+
+                <h2>Verify a financial promise</h2>
+
+                <p class="muted">
+                    Use the original terms, including
+                    any exceptions.
+                </p>
+
+                <label for="merchant">
+                    Business name (optional)
+                </label>
+
+                <input
+                    id="merchant"
+                    maxlength="120"
+                    placeholder="Business or service name"
+                >
+
+                <label for="promise">
+                    1. Original financial promise
+                </label>
+
+                <textarea
+                    id="promise"
+                    required
+                    maxlength="12000"
+                    rows="5"
+                    placeholder="Example: Full refund. No cancellation fees."
+                ></textarea>
+
+                <label for="actual">
+                    2. What actually happened?
+                </label>
+
+                <textarea
+                    id="actual"
+                    required
+                    maxlength="12000"
+                    rows="4"
+                    placeholder="Example: My refund was reduced by a cancellation fee."
+                ></textarea>
+
+                <label for="currency">
+                    Currency (ISO code)
+                </label>
+
+                <input
+                    id="currency"
+                    value="INR"
+                    maxlength="3"
+                    required
+                    pattern="[A-Za-z]{3}"
+                    list="currencies"
+                >
+
+                <datalist id="currencies">
+                    <option value="INR">
+                    <option value="USD">
+                    <option value="EUR">
+                    <option value="GBP">
+                    <option value="AED">
+                    <option value="JPY">
+                    <option value="CAD">
+                    <option value="AUD">
+                </datalist>
+
+                <!-- Financial Details -->
+                <div class="fields">
+
+                    <div>
+                        <label for="paid">
+                            Original payment
+                        </label>
+
+                        <input
+                            id="paid"
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="4999"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="refund">
+                            Refund received
+                        </label>
+
+                        <input
+                            id="refund"
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="3499"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="fee">
+                            Cancellation fee charged
+                        </label>
+
+                        <input
+                            id="fee"
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="1500"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="extra">
+                            Other unexpected fee
+                        </label>
+
+                        <input
+                            id="extra"
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="0"
+                        >
+                    </div>
+
+                </div>
+
+                <p class="hint">
+                    Leave unknown amounts blank.
+                    Enter zero only if confirmed.
+                    Do not enter account numbers
+                    or card details.
+                </p>
+
+                <button class="primary" type="submit">
+                    Verify financial promise
+                </button>
+
+                <button
+                    class="secondary"
+                    type="button"
+                    id="example"
+                >
+                    Try an example
+                </button>
+
+                <button class="secondary" type="reset">
+                    Clear
+                </button>
+
+            </form>
+
+            <!-- Results Section -->
+            <section
+                class="panel results"
+                aria-live="polite"
+            >
+
+                <h2>Verification report</h2>
+
+                <div id="output" class="empty">
+
+                    Your analysis will appear here.
+
+                    <p>
+                        Results are based on supplied
+                        information, not independent
+                        verification.
+                    </p>
+
+                </div>
+
+                <div id="draftBox" class="draft-box" hidden>
+                    <label for="draftText">Draft request to business</label>
+                    <textarea id="draftText" rows="6" readonly></textarea>
+                    <button id="copyDraft" class="secondary" type="button">Copy draft</button>
+                    <span class="hint" id="copyStatus" aria-live="polite"></span>
+                </div>
+
+                <button
+                    id="download"
+                    class="primary"
+                    hidden
+                >
+                    Download recovery report
+                </button>
+
+            </section>
+
+        </div>
+
+        <!-- Feedback Section -->
+        <section class="panel feedback">
+
+            <h2>Help improve PayLens</h2>
+
+            <label for="feedback">
+                What could work better?
+            </label>
+
+            <textarea
+                id="feedback"
+                rows="3"
+                maxlength="2000"
+                placeholder="Share your suggestions..."
+            ></textarea>
+
+            <button
+                id="saveFeedback"
+                class="secondary"
+            >
+                Download feedback
+            </button>
+
+            <p class="hint" id="feedbackStatus">
+                Feedback is saved as a local file
+                for you to share.
+                It is not sent automatically.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        PayLens · Private,
+        client-side processing.
+
+        <br>
+
+        Not legal advice or proof of a violation.
+        No guaranteed recovery.
+
+    </footer>
+
+</body>
+</html>
