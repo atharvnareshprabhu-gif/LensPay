@@ -1,4 +1,5 @@
-'use strict';
+
+ 'use strict';
 
 /* =========================
    APPLICATION UTILITIES
@@ -319,45 +320,7 @@ $('check').addEventListener('submit', event => {
     event.preventDefault();
 
 
-    /* Currency validation */
-
-    const currency = $('currency')
-        .value
-        .trim()
-        .toUpperCase();
-
-    let formatter;
-
-    try {
-
-        if (
-            typeof Intl.supportedValuesOf === 'function' &&
-            !Intl.supportedValuesOf('currency').includes(currency)
-        ) {
-
-            throw new Error('Unsupported currency');
-
-        }
-
-        formatter = new Intl.NumberFormat(
-
-            undefined,
-
-            {
-                style: 'currency',
-                currency: currency
-            }
-
-        );
-
-    } catch {
-
-        $('output').textContent =
-            'Enter a supported three-letter currency code.';
-
-        return;
-
-    }
+    const formatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
 
 
     /* Collect financial information */
@@ -556,7 +519,7 @@ $('check').addEventListener('submit', event => {
 
     report = [
 
-        'PAYLENS — FINANCIAL REVIEW',
+        'LensPay — FINANCIAL REVIEW',
 
         `Business: ${d.merchant || 'Not specified'}`,
 
@@ -649,8 +612,6 @@ $('example').addEventListener('click', () => {
         actual:
             'My refund was reduced by a cancellation fee.',
 
-        currency: 'INR',
-
         paid: '4999',
 
         refund: '3499',
@@ -704,7 +665,7 @@ $('download').addEventListener('click', () => {
     if (report) {
 
         download(
-            'paylens-recovery-report.txt',
+            'LensPay-recovery-report.txt',
             report
         );
 
@@ -731,7 +692,7 @@ $('saveFeedback').addEventListener('click', () => {
     }
 
     download(
-        'paylens-feedback.txt',
+        'LensPay-feedback.txt',
         value
     );
 
